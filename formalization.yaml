@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type $(-)$"
-  description: "In Section 7 (item 5) of their paper Value distributions of perfect nonlinear functions (Combinatorica 44(2), 2024; arXiv:2302.03121), K\"olsch and Polujan ask whether to every vectorial Boolean bent function $F\\colon \\F_2^n \\to \\F_2^m$ ($m \\ge 2$) one can add suitable linear functions to get both extremal value distributions, of types $(+)$ and $(-)$. In this note we show that this is not always possible. Indeed, we prove the existence of a vecto"
+  name: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)"
+  description: "In Section 7 (item 5) of their paper Value Distributions of Perfect Nonlinear Functions (Combinatorica 44(2), 2024; arXiv:2302.03121), Kölsch and Polujan ask whether to every vectorial Boolean bent function F : F_2^n -> F_2^m (m >= 2) one can add suitable linear functions to get both extremal value distributions, of types (+) and (-). In this note we show that this is not always possible. Indeed, we prove the existence of a vectorial bent function F : F_2^14 -> F_2^7 such that F + L is not of type (-) for any F_2-linear map L : F_2^14 -> F_2^7. This is shown by a counting argument within the Maiorana-McFarland class. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -15,28 +15,30 @@ classification:
   msc2020: ["94D10", "06E30", "11T06"]
 
 sources:
-  - title: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type $(-)$"
+  - title: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts"
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
     license: "Apache-2.0"
-  - title: "Value distributions of perfect nonlinear functions"
-    authors: ["Lukas K\u00f6lsch", "Alexandr Polujan"]
+  - title: "Value Distributions of Perfect Nonlinear Functions"
+    authors:
+      - "Lukas Kölsch"
+      - "Alexandr Polujan"
     id: "arxiv:2302.03121"
     type: "paper"
     location: "https://arxiv.org/abs/2302.03121"
     relationship: "background"
-    note: "Poses Section 7, item 5."
+    note: "Section 7, item 5 (Combinatorica 44(2), 2024; arXiv:2302.03121v2, p. 26) asks whether for every vectorial Boolean bent function F : F_2^n -> F_2^m (m >= 2) one can add linear functions to obtain both (+) and (-) extremal value distributions. Disproved at (n, m) = (14, 7)."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves ¬ ExtremalLinearShiftQuestion (with answer := false), i.e., there exists a vectorial Boolean bent function F : F_2^14 -> F_2^7 such that F + L does not have extremal value distribution of type (-) for any F_2-linear map L : F_2^14 -> F_2^7. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +50,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "AI-assisted proof search, computational verification, and Lean 4 formalization using Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5), verified with lake build, leanchecker, and Comparator using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; Challenge.lean formalizes verbatim Section 7, item 5 of Kölsch and Polujan (Combinatorica 44(2), 2024; arXiv:2302.03121v2)."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "KolschPolujan2302"
   statements:
-    - source: "Poses Section 7, item 5."
+    - source: "Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)"
       lean: "KolschPolujan2302.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

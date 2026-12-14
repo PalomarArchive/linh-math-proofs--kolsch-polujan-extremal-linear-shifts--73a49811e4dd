@@ -1,7 +1,8 @@
-# Review guide: Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type $(-)$
+# Review guide: Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963003](https://doi.org/10.5281/zenodo.24963003)
 - **Source problem:** [arXiv:2302.03121](https://arxiv.org/abs/2302.03121)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -160,10 +161,26 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `KolschPolujan2302.dot` | Standard inner product <x, y> = sum_i x_i y_i on F_2^n |
+| `KolschPolujan2302.walsh` | Boolean Walsh transform W_f(a) = sum_{x in F_2^n} (-1)^{f(x) - <a, x>} |
+| `KolschPolujan2302.IsBent` | Boolean bent function (n >= 1 and W_f(a)^2 = 2^n for all a) |
+| `KolschPolujan2302.IsVectorialBent` | Vectorial Boolean bent function F : F_2^n -> F_2^m (every nonzero component <b, F> is bent) |
+| `KolschPolujan2302.fiberCard` | Preimage fiber cardinality |F^{-1}(y)| |
+| `KolschPolujan2302.IsAlmostBalancedMinus` | Extremal (almost balanced) value distribution of type (-) |
+| `KolschPolujan2302.IsAlmostBalancedPlus` | Extremal (almost balanced) value distribution of type (+) |
+| `KolschPolujan2302.ExtremalLinearShiftQuestion` | Kölsch-Polujan Section 7, item 5 open problem (n >= 1, m >= 2) |
+| `KolschPolujan2302.Lane1_not_extremalLinearShiftQuestion` | Theorem 1: Maiorana-McFarland counting disproof at (n, m) = (14, 7) (2^105 * 2^769 = 2^874 < 2^896) |
+| `KolschPolujan2302.main_target` | Main verified theorem settling ExtremalLinearShiftQuestion negatively (answer := false) |
+
+- **Formalized scope:** Proves ¬ ExtremalLinearShiftQuestion (with answer := false), i.e., there exists a vectorial Boolean bent function F : F_2^14 -> F_2^7 such that F + L does not have extremal value distribution of type (-) for any F_2-linear map L : F_2^14 -> F_2^7. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+- **Mechanization boundary:** The entire proof in NOTE.pdf (Theorem 1 and Lemmas 1-3 at (n, m) = (14, 7)) is fully mechanized in Lean 4 using only standard axioms: Solution.lean exports answer := false and main_target from Lane1Disproof.lean over Defs.lean. Additional independent formalization modules (Lane2Disproof.lean, Lane3PositiveM2.lean, Lane4Disproof.lean, Lane4GF7.lean) are also included in the repository.
+- **Statement divergences from source paper:** None; Challenge.lean formalizes verbatim Section 7, item 5 of Kölsch and Polujan (Combinatorica 44(2), 2024; arXiv:2302.03121v2).
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines the inner product, Walsh transform, bent and vectorial bent functions, fiber cardinalities, extremal value distributions of types (+) and (-), and ExtremalLinearShiftQuestion (matching Challenge.lean). Lane1Disproof.lean transports GF(2^7) field multiplication onto F_2^7, constructs the Maiorana-McFarland family F_G(x, y) = F_0(x, y) + G(y), proves every F_G is vectorial bent (Lemma 1), derives the dual affine hyperplane constraints from type (-) (Lemma 2), rules out collisions via the characteristic-2 three-term sum b_1 + b_2 + b_3 = 0 (Lemma 3), and concludes by counting 2^105 * 2^769 = 2^874 < 2^896. Solution.lean assembles answer := false and main_target.
 
 Total Lean source: **8 modules** (**3,139 lines**).
 
@@ -182,6 +199,7 @@ Total Lean source: **8 modules** (**3,139 lines**).
 
 - **Static forbidden-token scan:** `files=8 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
