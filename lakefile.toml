@@ -1,6 +1,6 @@
 name = "proof_ws"
 version = "0.1.0"
-defaultTargets = ["Defs", "Lane1Disproof", "Lane2Disproof", "Lane3PositiveM2", "Lane4Disproof", "Lane4GF7", "Solution"]
+defaultTargets = ["Defs", "Lane1Disproof", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -19,22 +19,6 @@ roots = ["Defs"]
 [[lean_lib]]
 name = "Lane1Disproof"
 roots = ["Lane1Disproof"]
-
-[[lean_lib]]
-name = "Lane2Disproof"
-roots = ["Lane2Disproof"]
-
-[[lean_lib]]
-name = "Lane3PositiveM2"
-roots = ["Lane3PositiveM2"]
-
-[[lean_lib]]
-name = "Lane4Disproof"
-roots = ["Lane4Disproof"]
-
-[[lean_lib]]
-name = "Lane4GF7"
-roots = ["Lane4GF7"]
 
 [[lean_lib]]
 name = "Solution"

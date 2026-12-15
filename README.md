@@ -1,5 +1,7 @@
 # Linear shifts of vectorial bent functions cannot always reach the extremal value distribution of type (-)
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/kolsch-polujan-extremal-linear-shifts/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24963003](https://doi.org/10.5281/zenodo.24963003)  
 **Source Problem:** [arXiv:2302.03121](https://arxiv.org/abs/2302.03121)  
